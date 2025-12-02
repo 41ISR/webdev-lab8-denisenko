@@ -22,8 +22,8 @@ const NavBar = () => {
                         <li><Link to="/my-bids">Мои ставки</Link></li>
                         <li><Link to="/create-item" className="btn-primary">+ Создать товар</Link></li>
                         <li className="user-info">
-                            <span className="username">username</span>
-                            <button className="btn-logout">Выйти</button>
+                            <span className="username">{session.user.username}</span>
+                            <button className="btn-logout"><Link to="/logout">Выйти</Link></button>
                         </li>
                     </ul>
                     </>

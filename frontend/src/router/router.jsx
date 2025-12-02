@@ -1,12 +1,13 @@
 
 import { createBrowserRouter } from "react-router-dom"
 import Register from "../pages/Register"
-// import SignIn from "../pages/SignIn"
+import Login from "../pages/Login"
 import Layout from "../pages/Layout"
-import Board from "../pages/Board"
+import Board from "../pages/ItemsList"
 // import Board from "../pages/Board"
-// import Logout from "../pages/Logout"
-// import MyMessages from "../pages/MyMessages"
+import Logout from "../pages/Logout"
+import CreateItem from "../components/CreateItem"
+import ItemDetail from "../pages/ItemDetails"
 // import AuthGuard from "../components/AuthGuard"
 
 export const router = createBrowserRouter(
@@ -16,14 +17,14 @@ export const router = createBrowserRouter(
             element: <Register />
         },
 
-        // {
-        //     path: "/signin",
-        //     element: <SignIn />
-        // },
-        // {
-        //     path: "/logout",
-        //     element: <Logout />
-        // },
+        {
+            path: "/login",
+            element: <Login />
+        },
+        {
+            path: "/logout",
+            element: <Logout />
+        },
 
         {
             path: "/",
@@ -33,13 +34,15 @@ export const router = createBrowserRouter(
                     index: true,
                     element: <Board />
                 },
-                // {
-                // path: "/my-messages",
-                // element: (
-                //     <AuthGuard>
-                //         <MyMessages />
-                //     </AuthGuard>)
-                // }
+                {
+                path: "/create-item",
+                element: (
+                    <CreateItem />)
+                },
+                {
+                    path: "/item-detail/:id",
+                    element: <ItemDetail />
+                },
             ]
         },
 

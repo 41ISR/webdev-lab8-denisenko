@@ -1,8 +1,10 @@
 import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import { Link, useNavigate } from "react-router-dom"
 import { useUserStore } from "../store/useUserStore"
 import "./Register.css"
 import Input from "../components/Input"
+import { api } from "../api/api"
+import Button from "../components/Button"
 
 const SignUp = () => {
     const [error, setError] = useState("")
@@ -29,7 +31,7 @@ const SignUp = () => {
             setSession(data.data)
             navigate("/")
         } catch (error) {
-            setError(error.response.data.error)
+            
             console.error(error)
         }
     }
@@ -47,7 +49,7 @@ const SignUp = () => {
                     Такое имя пользователя уже занято
                 </div>
 
-                <form id="register-form">
+                <form id="register-form" onSubmit={handleSubmit}>
                     <Input 
                         id="username" 
                         name="username" 
@@ -71,49 +73,37 @@ const SignUp = () => {
                         autoComplete="email"
                     />
 
-                    <div className="form-error">Введите корректный email</div>
+                    <Input 
+                        id="password" 
+                        name="password" 
+                        type="password" 
+                        className="form-input"
+                        label="Пароль" 
+                        placeholder="Введите пароль"
+                        autoComplete="new-password"
+                    />
 
-                    <div className="form-group">
-                        <label className="form-label">Пароль</label>
-                        <input 
-                            type="password" 
-                            className="form-input" 
-                            name="password"
-                            placeholder="Введите пароль"
-                            minLength="6"
-                            required
-                            autoComplete="new-password"
-                        ></input>
-                        <div className="password-strength">
-                            <div className="password-strength-bar" id="password-strength-bar"></div>
-                        </div>
-                        <div className="form-hint">Минимум 6 символов</div>
-                        <div className="form-error">Пароль должен быть не менее 6 символов</div>
-                    </div>
+                    <Input 
+                        id="password2" 
+                        name="password2" 
+                        type="password" 
+                        className="form-input"
+                        label="Подтверждение пароля" 
+                        placeholder="Повторите пароль"
+                        autoComplete="new-password"
+                    />
 
-                    <div className="form-group">
-                        <label className="form-label">Подтверждение пароля</label>
-                        <input 
-                            type="password" 
-                            className="form-input" 
-                            name="confirmPassword"
-                            placeholder="Повторите пароль"
-                            required
-                            autoComplete="new-password"
-                        ></input>
-                        <div className="form-error">Пароли не совпадают</div>
-                    </div>
 
-                    <button type="submit" className="btn-submit">Зарегистрироваться</button>
+                    <Button className="btn-submit">Зарегистрироваться</Button>
                 </form>
 
                 <div className="auth-divider">или</div>
 
                 <div className="auth-link">
-                    Уже есть аккаунт? <a href="/login">Войти</a>
+                    Уже есть аккаунт? <Link to="/login">Войти</Link>
                 </div>
             </div>
-        </>
+        </> 
     )
 }
 
